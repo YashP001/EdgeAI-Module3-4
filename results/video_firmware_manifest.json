@@ -1,0 +1,18 @@
+{
+  "ptq2": {
+    "model_ptq2.npz": "5f379a3098c69880aace2c281ee8db693dd6a12b08748069c64a9177a621e387",
+    "build/firmware/ptq2/model.h": "47b7069c3c17d4733cd614aa6799d1020a63bdc3fdec664f9330a4ccfaf0c284",
+    "build/firmware/ptq2/doorbell_gesture.ino.bin": "28fd7b4684c9735a2cb5a7d0bd31c5fb999c2102cfa31360a01c63e0d2c87537",
+    "build/firmware/ptq2/doorbell_gesture.ino.bootloader.bin": "d9263d09dd8c95efe3761bd53613848f3a7f05824720f71c8a44b8cdfec788e3",
+    "build/firmware/ptq2/doorbell_gesture.ino.merged.bin": "ad1124c123cce2a40f5ab94d972ee59730972e5888cfdff1de7c4c9c58554b2b",
+    "build/firmware/ptq2/doorbell_gesture.ino.partitions.bin": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+  },
+  "qat2": {
+    "model_qat2.npz": "7b566ac87abee8c08d3cb16ffe8a286a285bfb40a05189c2f597e0d763479fa8",
+    "build/firmware/qat2/model.h": "63777d1b0108ad57686d6ba4416fb25a7c87628d3b33221fa60dccb6801cab7b",
+    "build/firmware/qat2/doorbell_gesture.ino.bin": "38d885edaf9a33f3ce922ef934dd364b00d717a9aa20cd81c6734a6e6988d110",
+    "build/firmware/qat2/doorbell_gesture.ino.bootloader.bin": "d9263d09dd8c95efe3761bd53613848f3a7f05824720f71c8a44b8cdfec788e3",
+    "build/firmware/qat2/doorbell_gesture.ino.merged.bin": "68505a06538962609ae4d474e5be26428d7b8ef7a1f4bcf37f9937db8e7ca5f6",
+    "build/firmware/qat2/doorbell_gesture.ino.partitions.bin": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1"
+  }
+}
