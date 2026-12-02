@@ -15,9 +15,11 @@
   "hardware_models_measured": 4,
   "trials_per_model": 2,
   "all_python_c_predictions_match": true,
-  "board_current_model": "qat2",
+  "board_current_model": "ptq2",
   "report_pages": 14,
-  "video": "pending",
+  "video": "pending actual screen/camera recording",
   "github": "https://github.com/YashP001/EdgeAI-Module3-4",
-  "repository_visibility": "public"
+  "repository_visibility": "public",
+  "video_preparation": "PTQ2 READY",
+  "video_hardware_rehearsal": "passed: results/video_demo_runs/20261202_213927"
 }

@@ -37,3 +37,9 @@ All four trained models completed two measured trials. Every saved model matched
 PTQ8 SRAM+SIMD measured 763.04 us versus 3271.41 us for C, a 4.29x speed-up. ANSI was also faster than C (2248.24 us). The forecast that vectorisation would help was correct, but the portable implementation also contributed. PTQ8 had no class disagreements between kernels. PTQ2 changed eight predictions without changing its total correct count. QAT2 changed fourteen predictions and dropped from 75/120 C to 72/120 ESP-NN. This qualifies any suggestion that kernel changes affect speed only.
 
 The team asked for an equal responsibility split. Priyanshi reviews data/plots/report; Swayam quantisation/PTQ; Yash Bhalotia QAT/export; Yash Purwar board/hardware evidence. These are agreed review responsibilities rather than fabricated completed personal work. The team must review and explain the assistant-prepared code and report. Video, Drive sharing and form submission remain human tasks and have not been claimed complete.
+
+## Video preparation and rehearsal
+
+The first recording helper preparation failed before flash writing: esptool received no serial data on COM6. The assistant's follow-up read also hit Windows error 31. The team closed serial applications, reconnected UART to another laptop USB socket and performed BOOT/RESET. The next preparation uploaded and verified PTQ2 successfully. These actions were combined, so we do not claim to have isolated the cable, driver or boot-mode cause.
+
+The assistant then ran a complete hardware rehearsal of recording_demo.py, automatically advancing its pause prompts without claiming a camera recording: PTQ2 INFO/run, QAT2 upload/INFO/run all passed. Actual new results are under results/video_demo_runs/20261202_213927/. SHA-256 checks confirmed the report's root result files were unchanged. PTQ2 was uploaded again afterwards, and INFO confirmed PTQ2 READY. A real team video and Drive playback check still remain pending.
