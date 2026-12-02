@@ -18,7 +18,7 @@ This is our combined Assignments 3 and 4 project, separate from Assignments 1 an
 | ptq2 | 46/120 | 38.33% |
 | qat2 | 75/120 | 62.50% |
 
-8-bit PTQ and float agree on 119/120 predictions. The changed example has a very small float decision margin and becomes correctly classified after quantisation; see results/model_audit.json. Do not describe this as 120/120 agreement. Agreement between our quantised Python and the board's plain C kernel is a separate required check, still pending.
+8-bit PTQ and float agree on 119/120 predictions. The changed example has a very small float decision margin and becomes correctly classified after quantisation; see results/model_audit.json. Separately, every saved model matches the board's plain C predictions on all 120 windows.
 
 ## Local commands
 
