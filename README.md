@@ -2,6 +2,8 @@
 
 This is our combined Assignments 3 and 4 project, separate from Assignments 1 and 2. The instructor's complete instructions are preserved in [reference/INSTRUCTOR_README.md](reference/INSTRUCTOR_README.md).
 
+Public repository: [YashP001/EdgeAI-Module3-4](https://github.com/YashP001/EdgeAI-Module3-4).
+
 ## What is ready
 
 - Python 3.12 environment in .venv; CPU PyTorch and a local Jupyter kernel named edgeai34.
@@ -48,6 +50,6 @@ The notebook has all four required plots and outputs for Tasks 1-9. The [14-page
 
 ## Still required
 
-Team review of the explanations and assigned contributions; GitHub publication (name/visibility requested); and a 3-5 minute Drive video with all four members speaking. The video must show at least ptq2 and qat2 INFO and completed run_on_board.py runs. No video or form submission is claimed. Video link and signed-out playback verification remain pending.
+Team review of the explanations and assigned contributions, and a 3-5 minute Drive video with all four members speaking. The video must show at least ptq2 and qat2 INFO and completed run_on_board.py runs. No video or form submission is claimed. Video link and signed-out playback verification remain pending.
 
 Deadline: Sunday, 13 December 2026, 11:59 PM, as stated by the instructor. The submission form has not yet been supplied.
