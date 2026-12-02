@@ -1,0 +1,22 @@
+{
+  "team": 4,
+  "team_name": "EdgeX",
+  "date": "2026-12-02",
+  "python": "3.12.14",
+  "demo_compile_passed": true,
+  "board_test": "passed: full demo run on COM6 UART",
+  "instructor_readme": "reference/INSTRUCTOR_README.md",
+  "data_generator_unchanged": true,
+  "all_data_retained": true,
+  "native_usb": "Windows error 31; UART fallback added",
+  "uart_port": "COM6",
+  "demo_info_psram_bytes": 8388608,
+  "trained_models": 4,
+  "hardware_models_measured": 4,
+  "trials_per_model": 2,
+  "all_python_c_predictions_match": true,
+  "board_current_model": "qat2",
+  "report_pages": 14,
+  "video": "pending",
+  "github": "awaiting requested name/visibility"
+}

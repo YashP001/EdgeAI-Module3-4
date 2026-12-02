@@ -1,0 +1,7 @@
+
+A fatal error occurred: Could not open COM5, the port is busy or doesn't exist.
+(Cannot configure port, something went wrong. Original message: PermissionError(13, 'A device attached to the system is not functioning.', None, 31))
+
+esptool v5.1.0
+Serial port COM5:
+Failed uploading: uploading error: exit status 2

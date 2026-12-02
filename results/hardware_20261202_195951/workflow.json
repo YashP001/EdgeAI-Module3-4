@@ -1,0 +1,101 @@
+{
+  "port": "COM6",
+  "fqbn": "esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M",
+  "steps": [
+    {
+      "label": "float_export",
+      "returncode": 0
+    },
+    {
+      "label": "float_build",
+      "returncode": 0
+    },
+    {
+      "label": "float_upload",
+      "returncode": 0
+    },
+    {
+      "label": "float_trial1",
+      "returncode": 0
+    },
+    {
+      "label": "float_trial2",
+      "returncode": 0
+    },
+    {
+      "label": "ptq8_export",
+      "returncode": 0
+    },
+    {
+      "label": "ptq8_build",
+      "returncode": 0
+    },
+    {
+      "label": "ptq8_upload",
+      "returncode": 0
+    },
+    {
+      "label": "ptq8_trial1",
+      "returncode": 0
+    },
+    {
+      "label": "ptq8_trial2",
+      "returncode": 0
+    },
+    {
+      "label": "ptq2_export",
+      "returncode": 0
+    },
+    {
+      "label": "ptq2_build",
+      "returncode": 0
+    },
+    {
+      "label": "ptq2_upload",
+      "returncode": 0
+    },
+    {
+      "label": "ptq2_trial1",
+      "returncode": 0
+    },
+    {
+      "label": "ptq2_trial2",
+      "returncode": 0
+    },
+    {
+      "label": "qat2_export",
+      "returncode": 0
+    },
+    {
+      "label": "qat2_build",
+      "returncode": 0
+    },
+    {
+      "label": "qat2_upload",
+      "returncode": 0
+    },
+    {
+      "label": "qat2_trial1",
+      "returncode": 0
+    },
+    {
+      "label": "qat2_trial2",
+      "returncode": 0
+    }
+  ],
+  "complete": true,
+  "models": {
+    "float": {
+      "sha256": "bb4e038413b5c53667a871ca657f435dcfcfaa603bfe142bf17c06be17a96a85"
+    },
+    "ptq8": {
+      "sha256": "8ca0d1092d41fed746ed37325304f368dd9a885883533dc9516eb558a4568dfd"
+    },
+    "ptq2": {
+      "sha256": "5f379a3098c69880aace2c281ee8db693dd6a12b08748069c64a9177a621e387"
+    },
+    "qat2": {
+      "sha256": "7b566ac87abee8c08d3cb16ffe8a286a285bfb40a05189c2f597e0d763479fa8"
+    }
+  }
+}

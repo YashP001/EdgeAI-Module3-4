@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+build/
+tmp/
+*.mp4
+*.mkv
+*.mov
+*.webm

@@ -1,0 +1,6 @@
+{
+  "model_float.npz": "bb4e038413b5c53667a871ca657f435dcfcfaa603bfe142bf17c06be17a96a85",
+  "model_ptq2.npz": "5f379a3098c69880aace2c281ee8db693dd6a12b08748069c64a9177a621e387",
+  "model_ptq8.npz": "8ca0d1092d41fed746ed37325304f368dd9a885883533dc9516eb558a4568dfd",
+  "model_qat2.npz": "7b566ac87abee8c08d3cb16ffe8a286a285bfb40a05189c2f597e0d763479fa8"
+}

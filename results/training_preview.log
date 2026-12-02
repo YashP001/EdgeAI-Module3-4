@@ -1,0 +1,35 @@
+CELL 1
+CELL 3
+train (600, 100, 6) int16   test (120, 100, 6)
+CELL 6
+<string>:14: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+40,742 parameters = 162,968 bytes as float32. Accuracy on held-out windows: 0.917
+CELL 8
+CELL 9
+8-bit: largest error 0.0012925193  (should be about scale/2 = 0.0012925871 )
+2-bit: values used [-1  0  1]
+CELL 11
+CELL 12
+activation ranges entering each layer: [8.24, 28.86, 40.07]
+layer 0: Wq (64, 600), w_scale 0.00259, in_scale 0.06489
+layer 1: Wq (32, 64), w_scale 0.00424, in_scale 0.22725
+layer 2: Wq (6, 32), w_scale 0.00500, in_scale 0.31551
+CELL 14
+CELL 15
+float 0.917   int8 PTQ 0.925   same answer on 99.2% of windows
+CELL 18
+float 0.917
+PTQ   {8: 0.925, 6: 0.925, 4: 0.942, 3: 0.883, 2: 0.383}
+CELL 20
+CELL 21
+8-bit   PTQ 0.925   QAT 0.942
+6-bit   PTQ 0.925   QAT 0.942
+4-bit   PTQ 0.942   QAT 0.942
+3-bit   PTQ 0.883   QAT 0.917
+2-bit   PTQ 0.383   QAT 0.625
+<string>:15: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+CELL 24
+python export_model.py model_float.npz   ->  upload  ->  python run_on_board.py --team 4 --port <PORT>
+python export_model.py model_ptq8.npz   ->  upload  ->  python run_on_board.py --team 4 --port <PORT>
+python export_model.py model_ptq2.npz   ->  upload  ->  python run_on_board.py --team 4 --port <PORT>
+python export_model.py model_qat2.npz   ->  upload  ->  python run_on_board.py --team 4 --port <PORT>

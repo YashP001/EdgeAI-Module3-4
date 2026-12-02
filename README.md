@@ -1,0 +1,53 @@
+# Team 4 - The Doorbell That Reads Your Hand
+
+This is our combined Assignments 3 and 4 project, separate from Assignments 1 and 2. The instructor's complete instructions are preserved in [reference/INSTRUCTOR_README.md](reference/INSTRUCTOR_README.md).
+
+## What is ready
+
+- Python 3.12 environment in .venv; CPU PyTorch and a local Jupyter kernel named edgeai34.
+- Team 4 selected in doorbell_gesture.ipynb; Tasks 1-5 and the four model exports executed with notebook outputs.
+- All 600 training and 120 test windows retained. Normalisation and calibration use training data only.
+- Four files: model_float.npz, model_ptq8.npz, model_ptq2.npz and model_qat2.npz.
+- gestures.png and ptq_vs_qat.png; measured numbers in results/training.json.
+- Independent quantiser edge-case checks and an audit of the one 8-bit/float disagreement. Two training runs produced identical model hashes.
+
+| Model | Held-out correct | Accuracy |
+|---|---:|---:|
+| float | 110/120 | 91.67% |
+| ptq8 | 111/120 | 92.50% |
+| ptq2 | 46/120 | 38.33% |
+| qat2 | 75/120 | 62.50% |
+
+8-bit PTQ and float agree on 119/120 predictions. The changed example has a very small float decision margin and becomes correctly classified after quantisation; see results/model_audit.json. Do not describe this as 120/120 agreement. Agreement between our quantised Python and the board's plain C kernel is a separate required check, still pending.
+
+## Local commands
+
+```powershell
+cd E:\Edgeainew\Assignment3_4\edge_ai_assignment3_4
+.\.venv\Scripts\python.exe check_quantiser.py
+.\.venv\Scripts\python.exe board_link.py ports
+```
+
+Native USB COM5 failed with Windows error 31 even after BOOT/RESET. We added a UART fallback to the sketch and used one cable on COM/UART, COM6. The full demo check passed, followed by two complete board runs for every trained model. USB CDC On Boot stays enabled, OPI PSRAM is enabled and flash size is 16 MB. mlp.h is unchanged.
+
+After the demo test, export/upload each of the four models and run:
+
+```powershell
+.\.venv\Scripts\python.exe export_model.py model_ptq8.npz
+# Upload the sketch after exporting; repeat for float, ptq2 and qat2.
+.\.venv\Scripts\python.exe run_on_board.py --team 4 --port COM6
+```
+
+Replace COM6 if Windows assigns another port. Repeat timings and retain both runs. Do not rerun training or regenerate models after hardware measurements unless all four models are measured again. To refresh the notebook's hardware analysis without training, use `.\.venv\Scripts\python.exe execute_notebook.py --analysis-only`.
+
+## Hardware result
+
+All four models matched Python on 120/120 predictions using the plain C kernel. Every model fitted in SRAM and PSRAM. The recommended version is ptq8 in SRAM with SIMD: 92.5% accuracy, 41048 parameter bytes and 763.04 microseconds per inference in the second trial. PTQ2 and QAT2 occupy the same number of bytes as PTQ8 because weights are not bit-packed. Full repeated evidence is in results/hardware_20261202_195951/. The board is left running qat2, matching doorbell_gesture/model.h.
+
+The notebook has all four required plots and outputs for Tasks 1-9. The [14-page report](output/pdf/team_04_assignments_3_4_report.pdf) includes Q1-Q13, code explanations, failures, LLM assistance and the team's agreed equal review responsibilities. Read it and explain the code yourselves before submission.
+
+## Still required
+
+Team review of the explanations and assigned contributions; GitHub publication (name/visibility requested); and a 3-5 minute Drive video with all four members speaking. The video must show at least ptq2 and qat2 INFO and completed run_on_board.py runs. No video or form submission is claimed. Video link and signed-out playback verification remain pending.
+
+Deadline: Sunday, 13 December 2026, 11:59 PM, as stated by the instructor. The submission form has not yet been supplied.

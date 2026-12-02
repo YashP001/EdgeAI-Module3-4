@@ -1,0 +1,662 @@
+{
+  "float": {
+    "c_correct": 110,
+    "python_c_agreement": 120,
+    "info": {
+      "model": "float",
+      "model_type": "float32",
+      "weight_bits": 32,
+      "inputs": 600,
+      "layers": 3,
+      "model_bytes": 162968,
+      "model_ram": 8192,
+      "place": "flash",
+      "kernel": "c",
+      "kernels": "c",
+      "cpu_mhz": 240,
+      "sram_free": 335116,
+      "sram_largest": 278516,
+      "psram_size": 8388608,
+      "psram_free": 8109772,
+      "psram_largest": 7995380,
+      "window": 100,
+      "channels": 6,
+      "classes": "idle,wave,circle,shake,knock,tilt"
+    },
+    "accuracy": {
+      "c": 0.9167
+    },
+    "best": {
+      "place": "sram",
+      "kernel": "c",
+      "cold": 0,
+      "avg_us": 2241.52,
+      "min_us": 2240,
+      "max_us": 2245
+    },
+    "nn_c_agreement": {
+      "c": 120
+    },
+    "repeat_max_absolute_percent": 0.0031229784291486595,
+    "variation": [
+      {
+        "place": "flash",
+        "kernel": "c",
+        "cold": 0,
+        "first_us": 6465.16,
+        "second_us": 6465.16,
+        "percent": 0.0
+      },
+      {
+        "place": "flash",
+        "kernel": "c",
+        "cold": 1,
+        "first_us": 6465.19,
+        "second_us": 6465.24,
+        "percent": 0.0007733724763037131
+      },
+      {
+        "place": "sram",
+        "kernel": "c",
+        "cold": 0,
+        "first_us": 2241.45,
+        "second_us": 2241.52,
+        "percent": 0.0031229784291486595
+      },
+      {
+        "place": "sram",
+        "kernel": "c",
+        "cold": 1,
+        "first_us": 2243.58,
+        "second_us": 2243.53,
+        "percent": -0.002228581106966665
+      },
+      {
+        "place": "psram",
+        "kernel": "c",
+        "cold": 0,
+        "first_us": 3970.72,
+        "second_us": 3970.77,
+        "percent": 0.0012592174718939475
+      },
+      {
+        "place": "psram",
+        "kernel": "c",
+        "cold": 1,
+        "first_us": 3971.24,
+        "second_us": 3971.16,
+        "percent": -0.0020144841409663883
+      }
+    ]
+  },
+  "ptq8": {
+    "c_correct": 111,
+    "python_c_agreement": 120,
+    "info": {
+      "model": "ptq8",
+      "model_type": "int8",
+      "weight_bits": 8,
+      "inputs": 600,
+      "layers": 3,
+      "model_bytes": 41048,
+      "model_ram": 2048,
+      "place": "flash",
+      "kernel": "c",
+      "kernels": "c,ansi,simd",
+      "cpu_mhz": 240,
+      "sram_free": 341228,
+      "sram_largest": 278516,
+      "psram_size": 8388608,
+      "psram_free": 8109772,
+      "psram_largest": 7995380,
+      "window": 100,
+      "channels": 6,
+      "classes": "idle,wave,circle,shake,knock,tilt"
+    },
+    "accuracy": {
+      "c": 0.925,
+      "ansi": 0.925,
+      "simd": 0.925
+    },
+    "best": {
+      "place": "sram",
+      "kernel": "simd",
+      "cold": 0,
+      "avg_us": 763.04,
+      "min_us": 759,
+      "max_us": 765
+    },
+    "nn_c_agreement": {
+      "c": 120,
+      "ansi": 120,
+      "simd": 120
+    },
+    "repeat_max_absolute_percent": 0.006531763968176119,
+    "variation": [
+      {
+        "place": "flash",
+        "kernel": "c",
+        "cold": 0,
+        "first_us": 3892.48,
+        "second_us": 3892.47,
+        "percent": -0.0002569056231527256
+      },
+      {
+        "place": "flash",
+        "kernel": "c",
+        "cold": 1,
+        "first_us": 3896.51,
+        "second_us": 3896.46,
+        "percent": -0.0012831995811701802
+      },
+      {
+        "place": "flash",
+        "kernel": "ansi",
+        "cold": 0,
+        "first_us": 2871.86,
+        "second_us": 2871.81,
+        "percent": -0.0017410319444577382
+      },
+      {
+        "place": "flash",
+        "kernel": "ansi",
+        "cold": 1,
+        "first_us": 2875.6,
+        "second_us": 2875.61,
+        "percent": 0.0003477535123197484
+      },
+      {
+        "place": "flash",
+        "kernel": "simd",
+        "cold": 0,
+        "first_us": 2094.01,
+        "second_us": 2094.01,
+        "percent": 0.0
+      },
+      {
+        "place": "flash",
+        "kernel": "simd",
+        "cold": 1,
+        "first_us": 2097.86,
+        "second_us": 2097.87,
+        "percent": 0.00047667623195302156
+      },
+      {
+        "place": "sram",
+        "kernel": "c",
+        "cold": 0,
+        "first_us": 3271.47,
+        "second_us": 3271.41,
+        "percent": -0.001834037909564934
+      },
+      {
+        "place": "sram",
+        "kernel": "c",
+        "cold": 1,
+        "first_us": 3274.73,
+        "second_us": 3274.68,
+        "percent": -0.0015268434344295478
+      },
+      {
+        "place": "sram",
+        "kernel": "ansi",
+        "cold": 0,
+        "first_us": 2248.22,
+        "second_us": 2248.24,
+        "percent": 0.0008895926555174682
+      },
+      {
+        "place": "sram",
+        "kernel": "ansi",
+        "cold": 1,
+        "first_us": 2250.93,
+        "second_us": 2250.9,
+        "percent": -0.0013327824499143048
+      },
+      {
+        "place": "sram",
+        "kernel": "simd",
+        "cold": 0,
+        "first_us": 763.04,
+        "second_us": 763.04,
+        "percent": 0.0
+      },
+      {
+        "place": "sram",
+        "kernel": "simd",
+        "cold": 1,
+        "first_us": 765.49,
+        "second_us": 765.44,
+        "percent": -0.006531763968176119
+      },
+      {
+        "place": "psram",
+        "kernel": "c",
+        "cold": 0,
+        "first_us": 3712.4,
+        "second_us": 3712.38,
+        "percent": -0.0005387350501040444
+      },
+      {
+        "place": "psram",
+        "kernel": "c",
+        "cold": 1,
+        "first_us": 3717.14,
+        "second_us": 3717.32,
+        "percent": 0.00484243262293127
+      },
+      {
+        "place": "psram",
+        "kernel": "ansi",
+        "cold": 0,
+        "first_us": 2690.39,
+        "second_us": 2690.35,
+        "percent": -0.0014867732930912148
+      },
+      {
+        "place": "psram",
+        "kernel": "ansi",
+        "cold": 1,
+        "first_us": 2692.19,
+        "second_us": 2692.1,
+        "percent": -0.003343003279865364
+      },
+      {
+        "place": "psram",
+        "kernel": "simd",
+        "cold": 0,
+        "first_us": 1259.14,
+        "second_us": 1259.1,
+        "percent": -0.003176771447188642
+      },
+      {
+        "place": "psram",
+        "kernel": "simd",
+        "cold": 1,
+        "first_us": 1260.2,
+        "second_us": 1260.19,
+        "percent": -0.0007935248373280857
+      }
+    ]
+  },
+  "ptq2": {
+    "c_correct": 46,
+    "python_c_agreement": 120,
+    "info": {
+      "model": "ptq2",
+      "model_type": "int8",
+      "weight_bits": 2,
+      "inputs": 600,
+      "layers": 3,
+      "model_bytes": 41048,
+      "model_ram": 2048,
+      "place": "flash",
+      "kernel": "c",
+      "kernels": "c,ansi,simd",
+      "cpu_mhz": 240,
+      "sram_free": 341228,
+      "sram_largest": 278516,
+      "psram_size": 8388608,
+      "psram_free": 8109772,
+      "psram_largest": 7995380,
+      "window": 100,
+      "channels": 6,
+      "classes": "idle,wave,circle,shake,knock,tilt"
+    },
+    "accuracy": {
+      "c": 0.3833,
+      "ansi": 0.3833,
+      "simd": 0.3833
+    },
+    "best": {
+      "place": "sram",
+      "kernel": "simd",
+      "cold": 0,
+      "avg_us": 763.09,
+      "min_us": 759,
+      "max_us": 765
+    },
+    "nn_c_agreement": {
+      "c": 120,
+      "ansi": 112,
+      "simd": 112
+    },
+    "repeat_max_absolute_percent": 0.0047612623693682465,
+    "variation": [
+      {
+        "place": "flash",
+        "kernel": "c",
+        "cold": 0,
+        "first_us": 3891.49,
+        "second_us": 3891.53,
+        "percent": 0.0010278839210897672
+      },
+      {
+        "place": "flash",
+        "kernel": "c",
+        "cold": 1,
+        "first_us": 3895.58,
+        "second_us": 3895.63,
+        "percent": 0.0012835059221005807
+      },
+      {
+        "place": "flash",
+        "kernel": "ansi",
+        "cold": 0,
+        "first_us": 2871.76,
+        "second_us": 2871.8,
+        "percent": 0.0013928740563162734
+      },
+      {
+        "place": "flash",
+        "kernel": "ansi",
+        "cold": 1,
+        "first_us": 2875.56,
+        "second_us": 2875.56,
+        "percent": 0.0
+      },
+      {
+        "place": "flash",
+        "kernel": "simd",
+        "cold": 0,
+        "first_us": 2094.01,
+        "second_us": 2093.97,
+        "percent": -0.0019102105529800184
+      },
+      {
+        "place": "flash",
+        "kernel": "simd",
+        "cold": 1,
+        "first_us": 2098.02,
+        "second_us": 2098.02,
+        "percent": 0.0
+      },
+      {
+        "place": "sram",
+        "kernel": "c",
+        "cold": 0,
+        "first_us": 3270.51,
+        "second_us": 3270.53,
+        "percent": 0.0006115254195915298
+      },
+      {
+        "place": "sram",
+        "kernel": "c",
+        "cold": 1,
+        "first_us": 3273.6,
+        "second_us": 3273.52,
+        "percent": -0.002443792766371189
+      },
+      {
+        "place": "sram",
+        "kernel": "ansi",
+        "cold": 0,
+        "first_us": 2248.26,
+        "second_us": 2248.3,
+        "percent": 0.0017791536566003074
+      },
+      {
+        "place": "sram",
+        "kernel": "ansi",
+        "cold": 1,
+        "first_us": 2250.87,
+        "second_us": 2250.87,
+        "percent": 0.0
+      },
+      {
+        "place": "sram",
+        "kernel": "simd",
+        "cold": 0,
+        "first_us": 763.09,
+        "second_us": 763.09,
+        "percent": 0.0
+      },
+      {
+        "place": "sram",
+        "kernel": "simd",
+        "cold": 1,
+        "first_us": 765.44,
+        "second_us": 765.47,
+        "percent": 0.00391931438126214
+      },
+      {
+        "place": "psram",
+        "kernel": "c",
+        "cold": 0,
+        "first_us": 3711.54,
+        "second_us": 3711.54,
+        "percent": 0.0
+      },
+      {
+        "place": "psram",
+        "kernel": "c",
+        "cold": 1,
+        "first_us": 3716.31,
+        "second_us": 3716.42,
+        "percent": 0.002959925302259414
+      },
+      {
+        "place": "psram",
+        "kernel": "ansi",
+        "cold": 0,
+        "first_us": 2690.31,
+        "second_us": 2690.3,
+        "percent": -0.0003717043760675942
+      },
+      {
+        "place": "psram",
+        "kernel": "ansi",
+        "cold": 1,
+        "first_us": 2692.15,
+        "second_us": 2692.22,
+        "percent": 0.0026001522946295097
+      },
+      {
+        "place": "psram",
+        "kernel": "simd",
+        "cold": 0,
+        "first_us": 1259.11,
+        "second_us": 1259.08,
+        "percent": -0.0023826353535372213
+      },
+      {
+        "place": "psram",
+        "kernel": "simd",
+        "cold": 1,
+        "first_us": 1260.17,
+        "second_us": 1260.23,
+        "percent": 0.0047612623693682465
+      }
+    ]
+  },
+  "qat2": {
+    "c_correct": 75,
+    "python_c_agreement": 120,
+    "info": {
+      "model": "qat2",
+      "model_type": "int8",
+      "weight_bits": 2,
+      "inputs": 600,
+      "layers": 3,
+      "model_bytes": 41048,
+      "model_ram": 2048,
+      "place": "flash",
+      "kernel": "c",
+      "kernels": "c,ansi,simd",
+      "cpu_mhz": 240,
+      "sram_free": 341228,
+      "sram_largest": 278516,
+      "psram_size": 8388608,
+      "psram_free": 8109772,
+      "psram_largest": 7995380,
+      "window": 100,
+      "channels": 6,
+      "classes": "idle,wave,circle,shake,knock,tilt"
+    },
+    "accuracy": {
+      "c": 0.625,
+      "ansi": 0.6,
+      "simd": 0.6
+    },
+    "best": {
+      "place": "sram",
+      "kernel": "simd",
+      "cold": 0,
+      "avg_us": 763.04,
+      "min_us": 759,
+      "max_us": 765
+    },
+    "nn_c_agreement": {
+      "c": 120,
+      "ansi": 106,
+      "simd": 106
+    },
+    "repeat_max_absolute_percent": 0.006552307067331231,
+    "variation": [
+      {
+        "place": "flash",
+        "kernel": "c",
+        "cold": 0,
+        "first_us": 3891.74,
+        "second_us": 3891.82,
+        "percent": 0.0020556357824608185
+      },
+      {
+        "place": "flash",
+        "kernel": "c",
+        "cold": 1,
+        "first_us": 3895.77,
+        "second_us": 3895.89,
+        "percent": 0.003080263978616493
+      },
+      {
+        "place": "flash",
+        "kernel": "ansi",
+        "cold": 0,
+        "first_us": 2871.81,
+        "second_us": 2871.82,
+        "percent": 0.0003482124513842777
+      },
+      {
+        "place": "flash",
+        "kernel": "ansi",
+        "cold": 1,
+        "first_us": 2875.61,
+        "second_us": 2875.65,
+        "percent": 0.0013910092119484574
+      },
+      {
+        "place": "flash",
+        "kernel": "simd",
+        "cold": 0,
+        "first_us": 2094.01,
+        "second_us": 2094.05,
+        "percent": 0.001910210552957814
+      },
+      {
+        "place": "flash",
+        "kernel": "simd",
+        "cold": 1,
+        "first_us": 2097.96,
+        "second_us": 2098.04,
+        "percent": 0.0038132280882452463
+      },
+      {
+        "place": "sram",
+        "kernel": "c",
+        "cold": 0,
+        "first_us": 3270.79,
+        "second_us": 3270.8,
+        "percent": 0.0003057365346004204
+      },
+      {
+        "place": "sram",
+        "kernel": "c",
+        "cold": 1,
+        "first_us": 3273.89,
+        "second_us": 3273.96,
+        "percent": 0.002138129259088295
+      },
+      {
+        "place": "sram",
+        "kernel": "ansi",
+        "cold": 0,
+        "first_us": 2248.28,
+        "second_us": 2248.24,
+        "percent": -0.0017791378298270821
+      },
+      {
+        "place": "sram",
+        "kernel": "ansi",
+        "cold": 1,
+        "first_us": 2250.9,
+        "second_us": 2250.88,
+        "percent": -0.0008885334754960006
+      },
+      {
+        "place": "sram",
+        "kernel": "simd",
+        "cold": 0,
+        "first_us": 763.09,
+        "second_us": 763.04,
+        "percent": -0.006552307067331231
+      },
+      {
+        "place": "sram",
+        "kernel": "simd",
+        "cold": 1,
+        "first_us": 765.44,
+        "second_us": 765.45,
+        "percent": 0.0013064381270799785
+      },
+      {
+        "place": "psram",
+        "kernel": "c",
+        "cold": 0,
+        "first_us": 3711.78,
+        "second_us": 3711.78,
+        "percent": 0.0
+      },
+      {
+        "place": "psram",
+        "kernel": "c",
+        "cold": 1,
+        "first_us": 3716.55,
+        "second_us": 3716.5,
+        "percent": -0.0013453337100344243
+      },
+      {
+        "place": "psram",
+        "kernel": "ansi",
+        "cold": 0,
+        "first_us": 2690.39,
+        "second_us": 2690.34,
+        "percent": -0.0018584666163556918
+      },
+      {
+        "place": "psram",
+        "kernel": "ansi",
+        "cold": 1,
+        "first_us": 2692.15,
+        "second_us": 2692.1,
+        "percent": -0.0018572516390258365
+      },
+      {
+        "place": "psram",
+        "kernel": "simd",
+        "cold": 0,
+        "first_us": 1259.15,
+        "second_us": 1259.1,
+        "percent": -0.003970932772123792
+      },
+      {
+        "place": "psram",
+        "kernel": "simd",
+        "cold": 1,
+        "first_us": 1260.2,
+        "second_us": 1260.21,
+        "percent": 0.0007935248373280857
+      }
+    ]
+  }
+}

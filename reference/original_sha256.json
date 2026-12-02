@@ -1,0 +1,12 @@
+{
+  "export_model.py": "a8f1727fd178fb54ab8fe8a246dd19f3c32effb5942bad7f830bc79b49c97272",
+  "doorbell_gesture/doorbell_gesture.ino": "eefeb52187d4225aac723c5c82feb8053f688083d44a17f6779e2d3d9add53a0",
+  "doorbell_gesture/mlp.h": "2bf8a9acabee31a1a7572a380b03198ca70f5967a61c5db4150f1a52cf0b517c",
+  "doorbell_gesture/model.h": "04aa0ba2008a90001c231c7af99a09b1314d2e0c42cec1cd8c2460217ecf9849",
+  "team_motion.py": "7ec82d15a99470bd58e0b886dc277fcd6b706efa6a89a9bcc94807950e1c2489",
+  "README.md": "a01fbc32d2dcd70251a547fce3858c29c7c2f2ceca7d4c5e1c81c09710dc771a",
+  "board_link.py": "e1ac09d5cffa5f84f8bfd6bc61eaf257c7534ef846ff59b7528b6867e37c5683",
+  "TEAMS.csv": "39275c3d5da7d662aec7b62d730519d11c5a5e31db7b9f0bc6249110e480d76d",
+  "doorbell_gesture.ipynb": "91c8cbba07bbf10d391ae1fed18b25a6ae6479199774b30504473d1205097a74",
+  "run_on_board.py": "2b023f06f5e0a88474f89efd11657c698d7f936e2f864e2fd216fc401b343af9"
+}

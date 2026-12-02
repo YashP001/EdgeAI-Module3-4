@@ -1,0 +1,6 @@
+*.npz binary
+*.pdf binary
+*.png binary
+team_motion.py -text
+TEAMS.csv -text
+reference/* -text

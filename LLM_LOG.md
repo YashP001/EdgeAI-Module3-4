@@ -1,0 +1,39 @@
+# Assistance and predictions - Team 4
+
+## Before training and board timing (2 December 2026)
+
+The assistant read the full instructor README and notebook and implemented the TODOs. The original notebook, sketch, demo header, transport, exporter and runner are preserved in reference/. team_motion.py and TEAMS.csv are unchanged. All 600 training and 120 held-out windows will be retained; calibration and normalisation use training data only.
+
+Prediction before measuring PTQ: 8-bit PTQ should preserve almost all float predictions; reducing weights to 2 bits leaves only -1, 0 and 1 and is likely to reduce accuracy. QAT should recover some of the loss, but recovery at every bit width is not guaranteed. No result has been measured at the time of this prediction.
+
+Prediction before inspecting Tasks 7-8 results: SRAM should be fastest or competitive because it avoids external-memory cache misses. Warm flash and PSRAM may be competitive when reused weights fit in cache. Cold external placements should cost more. The float model's roughly 160 KB of parameters may stress contiguous SRAM allocation. ESP-NN SIMD should outperform the plain loop; portable ANSI alone may not give the same speed-up. Exact timings, fit and prediction disagreements must be measured, not assumed.
+
+The template calls inference integer-only, but mlp.h explicitly converts int32 accumulators to float32 for hidden-layer rescaling. Our NumPy implementation matches that supplied runtime; we will describe this limitation rather than claim a fully fixed-point kernel. ESP-NN supplies the integer multiplier/shift alternative.
+
+Team members must review and explain the functions themselves. No new personal contribution claims, video, hardware measurements or submission are claimed in this log.
+
+## Observations after the first training runs
+
+Float: 110/120. PTQ at 8/6/4/3/2 bits: 111/111/113/106/46 correct. QAT: 113/113/113/110/75 correct. The first forecast was broadly right, but QAT did not fully recover float accuracy at 2 bits. Lower precision did not monotonically lower held-out accuracy: 4-bit PTQ scored higher than float on this finite test set. We did not tune against the test set to force a desired curve.
+
+8-bit PTQ agrees with float on 119/120 predictions, not all 120. The changed window is index 9, a true wave. Float chooses circle over wave by only 0.028019 logit units; quantisation changes the answer to wave, increasing accuracy by one window. The per-tensor reconstruction error stayed within half a quantisation step. Results/model_audit.json records the actual scores and tests; the board comparison remains pending. We do not claim the README's agreement instruction proves every argmax must remain identical under rounding.
+
+The notebook was executed again with outputs to check reproducibility before any board measurements. All four saved model hashes were identical between the two training runs.
+
+Inspecting the installed ESP32-S3 qio_opi sdkconfig.h found a 32 KB data cache. The int8 parameters occupy 41048 bytes (including int32 biases), so our initial cache-residency explanation needs qualification: the full model does not fit. This was found before measuring hardware timings.
+
+The demo sketch compiled successfully with Arduino ESP32 3.3.5, native hardware CDC, OPI PSRAM and 16 MB flash. The first upload attempt on COM5 failed with Windows error 31 (device not functioning), before any upload began. A manual BOOT/RESET recovery was requested. No inference measurements have been invented to fill this gap.
+
+The template's Task 9 packed-size shortcut scales all parameters to the weight bit width, although biases remain int32. We corrected this theoretical estimate to packed weight bytes plus four bytes per bias (10568 bytes for 2-bit weights, before metadata/alignment). The actual byte-per-weight implementation remains 41048 bytes for all three quantised models; no bit packing or speed-up is claimed from that estimate.
+
+Native USB upload still failed after BOOT/RESET. The team had one cable and moved it to COM/UART. We added Serial0 with a 4096-byte RX buffer and separate command accumulators to the sketch; inference code in mlp.h is unchanged. UART upload verification passed, INFO reported model=demo and 8 MB PSRAM, and the full demo run_on_board.py completed. Demo results are a connection check only, not any of the four submitted model results.
+
+The transport extension avoids assigning serial timeout around text commands. Repeated finite reads implement long command deadlines without reapplying Windows device settings, based on the real SAVE failure in Assignment 2. A mock check covered delayed/partial replies, a missing reply and no serial-setting assignments. This does not claim to fix the native USB driver's error 31.
+
+## Final hardware observations (2 December)
+
+All four trained models completed two measured trials. Every saved model matched board C on 120/120 predictions. All models fitted in SRAM and PSRAM, so the forecast that float might fail allocation did not occur. Placement mattered strongly even for warm runs, while cold/warm differences were small. The report explains why models larger than the installed cache can already stream external weights during repeated inference, and does not claim cache counters were measured.
+
+PTQ8 SRAM+SIMD measured 763.04 us versus 3271.41 us for C, a 4.29x speed-up. ANSI was also faster than C (2248.24 us). The forecast that vectorisation would help was correct, but the portable implementation also contributed. PTQ8 had no class disagreements between kernels. PTQ2 changed eight predictions without changing its total correct count. QAT2 changed fourteen predictions and dropped from 75/120 C to 72/120 ESP-NN. This qualifies any suggestion that kernel changes affect speed only.
+
+The team asked for an equal responsibility split. Priyanshi reviews data/plots/report; Swayam quantisation/PTQ; Yash Bhalotia QAT/export; Yash Purwar board/hardware evidence. These are agreed review responsibilities rather than fabricated completed personal work. The team must review and explain the assistant-prepared code and report. Video, Drive sharing and form submission remain human tasks and have not been claimed complete.
