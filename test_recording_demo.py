@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import recording_demo as demo
@@ -60,7 +61,7 @@ class RecordingTests(unittest.TestCase):
                  patch.object(demo,'Board',side_effect=boards) as factory, \
                  patch.object(demo,'upload',side_effect=upload), \
                  patch.object(demo,'measure',side_effect=measure), \
-                 patch('builtins.input',return_value=''), patch('sys.argv',['recording_demo.py']):
+                 patch('builtins.input',return_value=''), patch('sys.argv',['recording_demo.py','--port','COM6']):
                 demo.main()
             run=json.loads(next(Path(temp).glob('results/video_demo_runs/*/run.json')).read_text())
         self.assertEqual(factory.call_count,2)
@@ -74,12 +75,22 @@ class RecordingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             with patch.object(demo,'ROOT',Path(temp)), patch.object(demo,'check_files'), \
                  patch.object(demo,'Board',side_effect=OSError('Windows error 31')), \
-                 patch('builtins.input') as prompt, patch('sys.argv',['recording_demo.py']):
+                 patch('builtins.input') as prompt, patch('sys.argv',['recording_demo.py','--port','COM6']):
                 with self.assertRaisesRegex(OSError,'Windows error 31'):
                     demo.main()
                 prompt.assert_not_called()
             record=json.loads(next(Path(temp).glob('results/video_demo_runs/*/run.json')).read_text())
             self.assertFalse(record['passed'])
+
+    def test_port_detection_uses_ch343_and_respects_explicit_port(self):
+        ports=[SimpleNamespace(device='COM3',vid=None,pid=None),
+               SimpleNamespace(device='COM5',vid=0x1A86,pid=0x55D3)]
+        with patch.object(demo.list_ports,'comports',return_value=ports):
+            self.assertEqual(demo.resolve_port(None),'COM5')
+            self.assertEqual(demo.resolve_port('COM9'),'COM9')
+        with patch.object(demo.list_ports,'comports',return_value=[ports[1],ports[1]]):
+            with self.assertRaisesRegex(RuntimeError,'Expected one CH343'):
+                demo.resolve_port(None)
 
 
 if __name__=='__main__': unittest.main()

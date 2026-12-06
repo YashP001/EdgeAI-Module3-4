@@ -9,7 +9,7 @@
   "data_generator_unchanged": true,
   "all_data_retained": true,
   "native_usb": "Windows error 31; UART fallback added",
-  "uart_port": "COM6",
+  "uart_port": "COM5",
   "demo_info_psram_bytes": 8388608,
   "trained_models": 4,
   "hardware_models_measured": 4,
@@ -20,6 +20,8 @@
   "video": "pending actual screen/camera recording",
   "github": "https://github.com/YashP001/EdgeAI-Module3-4",
   "repository_visibility": "public",
-  "video_preparation": "PTQ2 READY (6 December)",
-  "video_hardware_rehearsal": "passed: results/video_demo_runs/20261206_164424; shared serial connection"
+  "video_preparation": "PTQ2 READY; automatic port detection enabled",
+  "video_hardware_rehearsal": "passed: results/video_demo_runs/20261206_165346 after driver update",
+  "serial_driver_version": "2.1.2025.8",
+  "serial_driver_inf": "oem12.inf"
 }

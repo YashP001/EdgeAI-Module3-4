@@ -1,0 +1,23 @@
+{
+  "idle_seconds": 30,
+  "connections": [
+    {
+      "attempt": 1,
+      "port": "COM5",
+      "model": "ptq2",
+      "ok": true
+    },
+    {
+      "attempt": 2,
+      "port": "COM5",
+      "model": "ptq2",
+      "ok": true
+    },
+    {
+      "attempt": 3,
+      "port": "COM5",
+      "model": "ptq2",
+      "ok": true
+    }
+  ]
+}

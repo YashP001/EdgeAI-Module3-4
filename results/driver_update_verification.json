@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-06",
+  "device": "USB-Enhanced-SERIAL CH343 (COM5)",
+  "driver_version": "2.1.2025.8",
+  "driver_inf": "oem12.inf",
+  "old_version": "2.1.2025.7",
+  "driver_backup": "E:\\Edgeainew\\device_support\\CH343\\backup_before_update",
+  "repeated_open_checks": 8,
+  "full_rehearsal": "results/video_demo_runs/20261206_165346"
+}

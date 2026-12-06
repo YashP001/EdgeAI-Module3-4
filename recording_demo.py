@@ -13,12 +13,21 @@ import time
 
 from board_link import Board
 from run_on_board import run_measurements
+from serial.tools import list_ports
 
 ROOT=Path(__file__).resolve().parent
 CLI=Path.home()/'AppData/Local/Programs/Arduino IDE/resources/app/lib/backend/resources/arduino-cli.exe'
 FQBN='esp32:esp32:esp32s3:USBMode=hwcdc,CDCOnBoot=cdc,PSRAM=opi,FlashSize=16M'
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def resolve_port(requested):
+    if requested:
+        return requested
+    ports=[p.device for p in list_ports.comports() if p.vid==0x1A86 and p.pid==0x55D3]
+    if len(ports)!=1:
+        raise RuntimeError(f'Expected one CH343 board, found {ports}; connect it or specify --port')
+    return ports[0]
 
 def check_files():
     manifest=json.loads((ROOT/'results/video_firmware_manifest.json').read_text())
@@ -53,7 +62,7 @@ def measure(name,board,out):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--port',default='COM6')
+    ap.add_argument('--port',help='Serial port; defaults to the single connected CH343 board')
     mode=ap.add_mutually_exclusive_group()
     mode.add_argument('--prepare',action='store_true')
     mode.add_argument('--check',action='store_true',help='Validate local firmware files only; no hardware access')
@@ -62,6 +71,8 @@ def main():
     if args.check:
         print('LOCAL FILE CHECK PASSED - NO HARDWARE RUN',flush=True)
         return
+    args.port=resolve_port(args.port)
+    print('PORT',args.port,flush=True)
     if args.prepare:
         upload('ptq2',args.port)
         board=Board(args.port)
@@ -71,7 +82,7 @@ def main():
         return
     out=ROOT/'results/video_demo_runs'/datetime.now().strftime('%Y%m%d_%H%M%S')
     out.mkdir(parents=True)
-    record=dict(team=4,passed=False,recording_created_by_script=False)
+    record=dict(team=4,port=args.port,passed=False,recording_created_by_script=False)
     board=None
     try:
         board=Board(args.port)

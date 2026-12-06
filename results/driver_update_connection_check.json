@@ -1,0 +1,58 @@
+[
+  {
+    "attempt": 1,
+    "port": "COM5",
+    "ok": true,
+    "model": "ptq2",
+    "psram_size": 8388608
+  },
+  {
+    "attempt": 2,
+    "port": "COM5",
+    "ok": true,
+    "model": "ptq2",
+    "psram_size": 8388608
+  },
+  {
+    "attempt": 3,
+    "port": "COM5",
+    "ok": true,
+    "model": "ptq2",
+    "psram_size": 8388608
+  },
+  {
+    "attempt": 4,
+    "port": "COM5",
+    "ok": true,
+    "model": "ptq2",
+    "psram_size": 8388608
+  },
+  {
+    "attempt": 5,
+    "port": "COM5",
+    "ok": true,
+    "model": "ptq2",
+    "psram_size": 8388608
+  },
+  {
+    "attempt": 6,
+    "port": "COM5",
+    "ok": true,
+    "model": "ptq2",
+    "psram_size": 8388608
+  },
+  {
+    "attempt": 7,
+    "port": "COM5",
+    "ok": true,
+    "model": "ptq2",
+    "psram_size": 8388608
+  },
+  {
+    "attempt": 8,
+    "port": "COM5",
+    "ok": true,
+    "model": "ptq2",
+    "psram_size": 8388608
+  }
+]

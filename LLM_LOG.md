@@ -57,3 +57,11 @@ The team next encountered Windows error 31 at the initial port open, before any 
 The installed WCH CH343 driver was 2.1.2025.7. An official WCH GitHub download contained 2.1.2025.08, supporting the device's VID/PID, with a valid Microsoft Windows Hardware Compatibility Publisher catalog signature. The package and a hash-checking update script were prepared outside this repo; the script backs up the installed driver first. Installation requires an administrator, so it was requested from the team. At this log entry the update has not yet been verified or claimed successful.
 
 The helper also moved its initial connection check before SESSION READY, so a failure is detected before the team starts recording. A third unit test verifies that an initial-open failure never presents the recording prompt or marks a run passed. No failed attempt is treated as a usable video.
+
+## Driver update verification (6 December)
+
+The team ran the prepared script in an administrator PowerShell. PnPUtil backed up oem108.inf, installed the official package as oem12.inf and reported installation on the board device. The first Win32_PnPSignedDriver query still returned old metadata; direct present-device properties confirmed active version 2.1.2025.8 and oem12.inf. Windows reassigned the board from COM6 to COM5. We corrected the port used for tests instead of treating the missing COM6 as another device failure.
+
+All eight consecutive open/PING/INFO/close cycles passed on COM5. The complete real PTQ2/QAT2 rehearsal passed under results/video_demo_runs/20261206_165346/, including the QAT2 upload. PTQ2 was then uploaded and verified again for recording. After another 30-second idle period, three more connections and INFO checks passed. The report's original result-file hashes remained unchanged. This is evidence of successful finite tests after the update, not proof that every future USB issue is impossible.
+
+The video helper now auto-detects a single CH343 board when --port is omitted; explicit ports are respected and ambiguous detection fails clearly. A fourth unit test covers these cases. No student screen/camera video, sharing check or form submission has been fabricated.
