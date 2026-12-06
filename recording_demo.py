@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import subprocess
 import time
+import traceback
 
 from board_link import Board
 from run_on_board import run_measurements
@@ -83,30 +84,45 @@ def main():
     out=ROOT/'results/video_demo_runs'/datetime.now().strftime('%Y%m%d_%H%M%S')
     out.mkdir(parents=True)
     record=dict(team=4,port=args.port,passed=False,recording_created_by_script=False)
+    def stage(name):
+        record['phase']=name
+        (out/'run.json').write_text(json.dumps(record,indent=2))
     board=None
     try:
+        stage('connecting')
         board=Board(args.port)
         ready=board.info()
         if ready.get('model')!='ptq2':
             raise RuntimeError(f'Expected ptq2, found {ready.get("model")}; run --prepare before recording')
         print('PTQ2 CONNECTION VERIFIED',flush=True)
+        record['preflight_info']=ready
+        stage('waiting_for_recording')
         input('SESSION READY > ')
         record['ptq2_info']=info('ptq2',board)
+        stage('waiting_for_ptq2_run')
         input('PTQ2 RUN READY > ')
+        stage('running_ptq2')
         measure('ptq2',board,out)
+        stage('waiting_for_qat2_upload')
         input('QAT2 UPLOAD READY > ')
         board.close(); board=None
+        stage('uploading_qat2')
         upload('qat2',args.port)
         board=Board(args.port)
         record['qat2_info']=info('qat2',board)
+        stage('waiting_for_qat2_run')
         input('QAT2 RUN READY > ')
+        stage('running_qat2')
         measure('qat2',board,out)
+        stage('waiting_for_closing')
         input('SESSION COMPLETE > ')
         record['passed']=True
+        stage('complete')
         print('TWO-MODEL HARDWARE CHECKS PASSED',flush=True)
         print('Evidence:',out,flush=True)
     except Exception as exc:
         record['error']=repr(exc)
+        record['traceback']=traceback.format_exc()
         raise
     finally:
         (out/'run.json').write_text(json.dumps(record,indent=2))

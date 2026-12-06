@@ -65,3 +65,9 @@ The team ran the prepared script in an administrator PowerShell. PnPUtil backed 
 All eight consecutive open/PING/INFO/close cycles passed on COM5. The complete real PTQ2/QAT2 rehearsal passed under results/video_demo_runs/20261206_165346/, including the QAT2 upload. PTQ2 was then uploaded and verified again for recording. After another 30-second idle period, three more connections and INFO checks passed. The report's original result-file hashes remained unchanged. This is evidence of successful finite tests after the update, not proof that every future USB issue is impossible.
 
 The video helper now auto-detects a single CH343 board when --port is omitted; explicit ports are respected and ambiguous detection fails clearly. A fourth unit test covers these cases. No student screen/camera video, sharing check or form submission has been fabricated.
+
+## Communication reset after further failed takes (6 December)
+
+The team reported further errors despite the driver update. Saved attempts included INFO/PING timeouts and a serial write timeout after successful PTQ2 identification, so the driver update is not claimed to have eliminated the intermittent problem. The assistant checked for leftover gesture-demo processes, reloaded and verified PTQ2, then held the same open connection idle for 55 seconds. INFO and PING after that pause both passed; evidence is in results/reset_session_idle_probe.json.
+
+The helper now records its current phase before each pause, model run and upload, retaining the phase and traceback on failure. A clean interactive PowerShell demo was opened for the team and its saved phase confirmed waiting_for_recording with PTQ2 on COM5. This is a ready live session, not a completed video. The original models, report and measured result files were preserved. No claim is made that a finite successful probe proves every later USB interaction will succeed.
