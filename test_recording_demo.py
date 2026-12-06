@@ -70,5 +70,16 @@ class RecordingTests(unittest.TestCase):
         self.assertTrue(run['passed'])
         self.assertFalse(run['recording_created_by_script'])
 
+    def test_connection_failure_happens_before_recording_prompt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            with patch.object(demo,'ROOT',Path(temp)), patch.object(demo,'check_files'), \
+                 patch.object(demo,'Board',side_effect=OSError('Windows error 31')), \
+                 patch('builtins.input') as prompt, patch('sys.argv',['recording_demo.py']):
+                with self.assertRaisesRegex(OSError,'Windows error 31'):
+                    demo.main()
+                prompt.assert_not_called()
+            record=json.loads(next(Path(temp).glob('results/video_demo_runs/*/run.json')).read_text())
+            self.assertFalse(record['passed'])
+
 
 if __name__=='__main__': unittest.main()

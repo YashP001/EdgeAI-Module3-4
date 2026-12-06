@@ -69,13 +69,17 @@ def main():
         finally: board.close()
         print('PTQ2 READY',flush=True)
         return
-    input('SESSION READY > ')
     out=ROOT/'results/video_demo_runs'/datetime.now().strftime('%Y%m%d_%H%M%S')
     out.mkdir(parents=True)
     record=dict(team=4,passed=False,recording_created_by_script=False)
     board=None
     try:
         board=Board(args.port)
+        ready=board.info()
+        if ready.get('model')!='ptq2':
+            raise RuntimeError(f'Expected ptq2, found {ready.get("model")}; run --prepare before recording')
+        print('PTQ2 CONNECTION VERIFIED',flush=True)
+        input('SESSION READY > ')
         record['ptq2_info']=info('ptq2',board)
         input('PTQ2 RUN READY > ')
         measure('ptq2',board,out)

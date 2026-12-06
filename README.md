@@ -56,4 +56,6 @@ For the video on this laptop, `recording_demo.py --check` validates the cached P
 
 If COM6 is listed but upload reports no serial data, close serial applications, reconnect the UART cable after five seconds (try another laptop USB socket), and enter download mode with BOOT held while pressing/releasing RESET/EN, then release BOOT. This combination resolved the 2 December preparation failure; the individual cause was not isolated. Retry preparation before recording and wait for `PTQ2 READY`.
 
+The demo now verifies the initial PTQ2 connection before displaying `SESSION READY`. Start screen/camera recording only once that prompt appears; the verified connection stays open. A later Windows error 31 recurred at initial opening despite the earlier shared-connection rehearsal, so the reopen change alone is not a complete USB/driver repair. The 6 December follow-up is documented in LLM_LOG.md; driver-update verification is pending.
+
 Deadline: Sunday, 13 December 2026, 11:59 PM, as stated by the instructor. The submission form has not yet been supplied.
