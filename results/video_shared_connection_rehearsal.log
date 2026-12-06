@@ -1,0 +1,155 @@
+SESSION READY > INFO
+model          ptq2
+model_type     int8
+weight_bits    2
+inputs         600
+layers         3
+model_bytes    41048
+model_ram      2048
+place          flash
+kernel         c
+kernels        c,ansi,simd
+cpu_mhz        240
+sram_free      341692
+sram_largest   278516
+psram_size     8388608
+psram_free     8109772
+psram_largest  7995380
+window         100
+channels       6
+classes        idle,wave,circle,shake,knock,tilt
+PTQ2 RUN READY > board model: ptq2 (int8, 2-bit weights), 41,048 bytes of weights and biases
+OK kernel=c
+  kernel c    : accuracy 0.383 on 120 held-out windows
+OK kernel=ansi
+  kernel ansi : accuracy 0.383 on 120 held-out windows
+OK kernel=simd
+  kernel simd : accuracy 0.383 on 120 held-out windows
+  ansi gives the same answer as c on 112/120 windows
+  simd gives the same answer as c on 112/120 windows
+  flash c     warm:    3891.6 us average (min 3887, max 3893)
+  flash c     cold:    3895.7 us average (min 3891, max 3897)
+  flash ansi  warm:    2871.9 us average (min 2868, max 2873)
+  flash ansi  cold:    2875.6 us average (min 2871, max 2877)
+  flash simd  warm:    2094.0 us average (min 2092, max 2098)
+  flash simd  cold:    2098.0 us average (min 2096, max 2102)
+  sram  c     warm:    3270.6 us average (min 3269, max 3274)
+  sram  c     cold:    3273.7 us average (min 3272, max 3277)
+  sram  ansi  warm:    2248.3 us average (min 2247, max 2252)
+  sram  ansi  cold:    2250.9 us average (min 2249, max 2254)
+  sram  simd  warm:     763.1 us average (min 759, max 765)
+  sram  simd  cold:     765.4 us average (min 762, max 767)
+  psram c     warm:    3711.6 us average (min 3706, max 3715)
+  psram c     cold:    3716.5 us average (min 3713, max 3719)
+  psram ansi  warm:    2690.4 us average (min 2687, max 2693)
+  psram ansi  cold:    2692.3 us average (min 2689, max 2694)
+  psram simd  warm:    1259.2 us average (min 1257, max 1263)
+  psram simd  cold:    1260.2 us average (min 1258, max 1264)
+saved E:\Edgeainew\Assignment3_4\edge_ai_assignment3_4\results\video_demo_runs\20261206_164424\results_ptq2.json
+PTQ2 RUN COMPLETE
+QAT2 UPLOAD READY > UPLOAD qat2
+esptool v5.1.0
+Serial port COM6:
+Connecting....
+Connected to ESP32-S3 on COM6:
+Chip type:          ESP32-S3 (QFN56) (revision v0.2)
+Features:           Wi-Fi, BT 5 (LE), Dual Core + LP Core, 240MHz, Embedded PSRAM 8MB (AP_3v3)
+Crystal frequency:  40MHz
+MAC:                a4:cb:8f:d4:8a:c8
+
+Uploading stub flasher...
+Running stub flasher...
+Stub flasher running.
+Changing baud rate to 921600...
+Changed.
+
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00004fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Flash will be erased from 0x0000e000 to 0x0000ffff...
+Flash will be erased from 0x00010000 to 0x0006efff...
+Compressed 20224 bytes to 13062...
+Writing at 0x00000000 [                              ]   0.0% 0/13062 bytes... 
+Writing at 0x00004f00 [==============================] 100.0% 13062/13062 bytes... 
+Wrote 20224 bytes (13062 compressed) at 0x00000000 in 0.3 seconds (500.7 kbit/s).
+Hash of data verified.
+Compressed 3072 bytes to 146...
+Writing at 0x00008000 [                              ]   0.0% 0/146 bytes... 
+Writing at 0x00008c00 [==============================] 100.0% 146/146 bytes... 
+Wrote 3072 bytes (146 compressed) at 0x00008000 in 0.0 seconds (740.9 kbit/s).
+Hash of data verified.
+Compressed 8192 bytes to 47...
+Writing at 0x0000e000 [                              ]   0.0% 0/47 bytes... 
+Writing at 0x00010000 [==============================] 100.0% 47/47 bytes... 
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (974.2 kbit/s).
+Hash of data verified.
+Compressed 386896 bytes to 195182...
+Writing at 0x00010000 [                              ]   0.0% 0/195182 bytes... 
+Writing at 0x000251e6 [=>                            ]   8.4% 16384/195182 bytes... 
+Writing at 0x000324f1 [====>                         ]  16.8% 32768/195182 bytes... 
+Writing at 0x00037c74 [======>                       ]  25.2% 49152/195182 bytes... 
+Writing at 0x0003d3cc [=========>                    ]  33.6% 65536/195182 bytes... 
+Writing at 0x00042c51 [===========>                  ]  42.0% 81920/195182 bytes... 
+Writing at 0x00048643 [==============>               ]  50.4% 98304/195182 bytes... 
+Writing at 0x0004e832 [================>             ]  58.8% 114688/195182 bytes... 
+Writing at 0x00056ee5 [===================>          ]  67.2% 131072/195182 bytes... 
+Writing at 0x0005d5fd [=====================>        ]  75.5% 147456/195182 bytes... 
+Writing at 0x00063109 [========================>     ]  83.9% 163840/195182 bytes... 
+Writing at 0x00068d0a [==========================>   ]  92.3% 180224/195182 bytes... 
+Writing at 0x0006e750 [==============================] 100.0% 195182/195182 bytes... 
+Wrote 386896 bytes (195182 compressed) at 0x00010000 in 3.1 seconds (991.5 kbit/s).
+Hash of data verified.
+
+Hard resetting via RTS pin...
+New upload port: COM6 (serial)
+INFO
+model          qat2
+model_type     int8
+weight_bits    2
+inputs         600
+layers         3
+model_bytes    41048
+model_ram      2048
+place          flash
+kernel         c
+kernels        c,ansi,simd
+cpu_mhz        240
+sram_free      341692
+sram_largest   278516
+psram_size     8388608
+psram_free     8109772
+psram_largest  7995380
+window         100
+channels       6
+classes        idle,wave,circle,shake,knock,tilt
+QAT2 RUN READY > board model: qat2 (int8, 2-bit weights), 41,048 bytes of weights and biases
+OK kernel=c
+  kernel c    : accuracy 0.625 on 120 held-out windows
+OK kernel=ansi
+  kernel ansi : accuracy 0.600 on 120 held-out windows
+OK kernel=simd
+  kernel simd : accuracy 0.600 on 120 held-out windows
+  ansi gives the same answer as c on 106/120 windows
+  simd gives the same answer as c on 106/120 windows
+  flash c     warm:    3891.8 us average (min 3887, max 3894)
+  flash c     cold:    3895.8 us average (min 3892, max 3897)
+  flash ansi  warm:    2871.9 us average (min 2868, max 2873)
+  flash ansi  cold:    2875.6 us average (min 2871, max 2877)
+  flash simd  warm:    2094.0 us average (min 2093, max 2099)
+  flash simd  cold:    2097.9 us average (min 2096, max 2102)
+  sram  c     warm:    3270.8 us average (min 3269, max 3275)
+  sram  c     cold:    3273.9 us average (min 3272, max 3278)
+  sram  ansi  warm:    2248.2 us average (min 2246, max 2252)
+  sram  ansi  cold:    2250.9 us average (min 2249, max 2254)
+  sram  simd  warm:     763.0 us average (min 759, max 765)
+  sram  simd  cold:     765.5 us average (min 762, max 767)
+  psram c     warm:    3711.8 us average (min 3706, max 3716)
+  psram c     cold:    3716.5 us average (min 3713, max 3719)
+  psram ansi  warm:    2690.4 us average (min 2686, max 2693)
+  psram ansi  cold:    2692.2 us average (min 2689, max 2694)
+  psram simd  warm:    1259.1 us average (min 1257, max 1263)
+  psram simd  cold:    1260.2 us average (min 1258, max 1264)
+saved E:\Edgeainew\Assignment3_4\edge_ai_assignment3_4\results\video_demo_runs\20261206_164424\results_qat2.json
+QAT2 RUN COMPLETE
+SESSION COMPLETE > TWO-MODEL HARDWARE CHECKS PASSED
+Evidence: E:\Edgeainew\Assignment3_4\edge_ai_assignment3_4\results\video_demo_runs\20261206_164424

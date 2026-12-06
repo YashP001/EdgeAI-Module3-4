@@ -9,10 +9,10 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
-import sys
 import time
 
 from board_link import Board
+from run_on_board import run_measurements
 
 ROOT=Path(__file__).resolve().parent
 CLI=Path.home()/'AppData/Local/Programs/Arduino IDE/resources/app/lib/backend/resources/arduino-cli.exe'
@@ -35,19 +35,16 @@ def upload(name,port):
                     str(ROOT/'build/firmware'/name),'--verify',str(ROOT/'doorbell_gesture')],check=True)
     time.sleep(2)
 
-def info(name,port):
-    board=Board(port)
-    try: values=board.info()
-    finally: board.close()
+def info(name,board):
+    values=board.info()
     if values.get('model')!=name:
         raise RuntimeError(f'Expected {name}, found {values.get("model")}; run --prepare before recording')
     print('INFO',flush=True)
     for key,value in values.items(): print(f'{key:14s} {value}',flush=True)
     return values
 
-def measure(name,port,out):
-    subprocess.run([sys.executable,'-u',str(ROOT/'run_on_board.py'),'--team','4','--port',port],
-                   cwd=out,check=True)
+def measure(name,board,out):
+    run_measurements(board,team=4,output_dir=out)
     result=json.loads((out/f'results_{name}.json').read_text())
     assert result['model']==name and result['team']==4
     assert all(len(a)==120 for a in result['answers'].values())
@@ -66,22 +63,29 @@ def main():
         print('LOCAL FILE CHECK PASSED - NO HARDWARE RUN',flush=True)
         return
     if args.prepare:
-        upload('ptq2',args.port); info('ptq2',args.port)
+        upload('ptq2',args.port)
+        board=Board(args.port)
+        try: info('ptq2',board)
+        finally: board.close()
         print('PTQ2 READY',flush=True)
         return
     input('SESSION READY > ')
     out=ROOT/'results/video_demo_runs'/datetime.now().strftime('%Y%m%d_%H%M%S')
     out.mkdir(parents=True)
     record=dict(team=4,passed=False,recording_created_by_script=False)
+    board=None
     try:
-        record['ptq2_info']=info('ptq2',args.port)
+        board=Board(args.port)
+        record['ptq2_info']=info('ptq2',board)
         input('PTQ2 RUN READY > ')
-        measure('ptq2',args.port,out)
+        measure('ptq2',board,out)
         input('QAT2 UPLOAD READY > ')
+        board.close(); board=None
         upload('qat2',args.port)
-        record['qat2_info']=info('qat2',args.port)
+        board=Board(args.port)
+        record['qat2_info']=info('qat2',board)
         input('QAT2 RUN READY > ')
-        measure('qat2',args.port,out)
+        measure('qat2',board,out)
         input('SESSION COMPLETE > ')
         record['passed']=True
         print('TWO-MODEL HARDWARE CHECKS PASSED',flush=True)
@@ -89,6 +93,8 @@ def main():
     except Exception as exc:
         record['error']=repr(exc)
         raise
-    finally: (out/'run.json').write_text(json.dumps(record,indent=2))
+    finally:
+        (out/'run.json').write_text(json.dumps(record,indent=2))
+        if board is not None: board.close()
 
 if __name__=='__main__': main()

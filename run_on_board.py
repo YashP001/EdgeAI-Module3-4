@@ -15,6 +15,7 @@ import argparse
 import json
 import sys
 import time
+from pathlib import Path
 
 import numpy as np
 
@@ -22,15 +23,8 @@ from board_link import Board
 from team_motion import GESTURES, get_window, test_list
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--team", type=int, required=True)
-    ap.add_argument("--port", required=True)
-    ap.add_argument("--warm", type=int, default=200)
-    ap.add_argument("--cold", type=int, default=100)
-    a = ap.parse_args()
-
-    b = Board(a.port)
+def run_measurements(b, team, warm=200, cold_count=100, output_dir="."):
+    """Run the original experiments using an already-open board connection."""
     info = b.info()
     name, kernels = info["model"], info["kernels"].split(",")
     print(f"board model: {name} ({info['model_type']}, {info['weight_bits']}-bit weights), "
@@ -38,11 +32,11 @@ def main():
     if name == "demo":
         print("  (this is the demo model: upload one of your own before you measure)")
 
-    tl = test_list(a.team)
-    windows = [get_window(a.team, w, test=True) for w, _ in tl]
+    tl = test_list(team)
+    windows = [get_window(team, w, test=True) for w, _ in tl]
     labels = np.array([GESTURES.index(g) for _, g in tl])
 
-    res = dict(team=a.team, model=name, info=info, accuracy={}, answers={}, scores=None, bench=[], place_errors={})
+    res = dict(team=team, model=name, info=info, accuracy={}, answers={}, scores=None, bench=[], place_errors={})
     b.cmd("PLACE flash")
     for k in kernels:
         print(b.cmd(f"KERNEL {k}"))
@@ -64,7 +58,7 @@ def main():
             continue
         for k in kernels:
             b.cmd(f"KERNEL {k}")
-            for cold, n in ((0, a.warm), (1, a.cold)):
+            for cold, n in ((0, warm), (1, cold_count)):
                 r = b.cmd(f"BENCH n={n} cold={cold}", timeout=120)
                 if not r.startswith("BENCH"):
                     print("  ", r); continue
@@ -74,9 +68,25 @@ def main():
                 print(f"  {place:5s} {k:5s} {'cold' if cold else 'warm'}: {row['avg_us']:9.1f} us average "
                       f"(min {row['min_us']}, max {row['max_us']})")
     b.cmd("PLACE flash"); b.cmd("KERNEL c")
-    out = f"results_{name}.json"
-    json.dump(res, open(out, "w"), indent=1)
+    out = Path(output_dir) / f"results_{name}.json"
+    with out.open("w") as handle:
+        json.dump(res, handle, indent=1)
     print(f"saved {out}")
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--team", type=int, required=True)
+    ap.add_argument("--port", required=True)
+    ap.add_argument("--warm", type=int, default=200)
+    ap.add_argument("--cold", type=int, default=100)
+    a = ap.parse_args()
+    b = Board(a.port)
+    try:
+        run_measurements(b, a.team, a.warm, a.cold)
+    finally:
+        b.close()
 
 
 if __name__ == "__main__":

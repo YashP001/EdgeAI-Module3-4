@@ -20,6 +20,6 @@
   "video": "pending actual screen/camera recording",
   "github": "https://github.com/YashP001/EdgeAI-Module3-4",
   "repository_visibility": "public",
-  "video_preparation": "PTQ2 READY",
-  "video_hardware_rehearsal": "passed: results/video_demo_runs/20261202_213927"
+  "video_preparation": "PTQ2 READY (6 December)",
+  "video_hardware_rehearsal": "passed: results/video_demo_runs/20261206_164424; shared serial connection"
 }
