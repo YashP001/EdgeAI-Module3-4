@@ -4,6 +4,8 @@ This is our combined Assignments 3 and 4 project, separate from Assignments 1 an
 
 Public repository: [YashP001/EdgeAI-Module3-4](https://github.com/YashP001/EdgeAI-Module3-4).
 
+Team 4 member: Swayam Goyal.
+
 ## What is ready
 
 - Python 3.12 environment in .venv; CPU PyTorch and a local Jupyter kernel named edgeai34.
