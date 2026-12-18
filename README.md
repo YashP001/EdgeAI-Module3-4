@@ -27,7 +27,7 @@ Team 4 member: Swayam Goyal.
 ## Local commands
 
 ```powershell
-cd E:\Edgeainew\Assignment3_4\edge_ai_assignment3_4
+cd C:\EdgeAI34
 .\.venv\Scripts\python.exe check_quantiser.py
 .\.venv\Scripts\python.exe board_link.py ports
 ```
